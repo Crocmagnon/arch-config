@@ -121,7 +121,7 @@ Ses `custom_commands` font deux choses :
   - le réveil par le clavier derrière le KVM ;
   - les outils de mesure de la batterie ;
   - pour l'écran dense : la police du menu Limine doublée.
-- `source.py` associe chaque hôte à ses paramètres noyau et à ses modules. desktop-gab n'a pas de module propre : juste `acpi_osi` pour la veille. Il ajoute aussi l'utilisateur aux groupes `docker`, `uucp` (ports série), `input` et `libvirt`.
+- `source.py` associe chaque hôte à ses paramètres noyau et à ses modules. desktop-gab n'a pas de module propre : juste `acpi_osi` pour la veille, et `amdgpu.runpm=0` (voir `CLAUDE.md`). Il ajoute aussi l'utilisateur aux groupes `docker`, `uucp` (ports série), `input` et `libvirt`.
 
 ## Revenir en arrière
 

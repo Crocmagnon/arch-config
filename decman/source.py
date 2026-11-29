@@ -27,6 +27,8 @@ HOSTS = {
     "desktop-gab": (
         (
             'acpi_osi="!Windows 2015"',  # veille sur la B650 (nixos-hardware)
+            # Sans écran connecté, le dGPU passe en BACO et ne voit plus le hotplug : écran rallumé = pas de signal.
+            "amdgpu.runpm=0",
         ),
         [Amd()],
     ),
