@@ -27,6 +27,7 @@ class Desktop(Module):
             # langues de l'OCR de Spectacle (le choix par défaut serait l'afrikaans).
             "qt6-multimedia-ffmpeg", "tesseract-data-eng", "tesseract-data-fra",
             "pipewire-alsa", "pipewire-pulse", "pipewire-jack", "wireplumber", "rtkit",  # jack : sinon pacman propose jack2
+            "headsetcontrol",  # casque Logitech PRO X 2 : `headsetcontrol -i 0` coupe sa mise en veille
             "ttf-dejavu", "ttf-liberation", "noto-fonts", "noto-fonts-emoji",
             "ttf-jetbrains-mono-nerd", "ttf-fira-sans", "ttf-montserrat", "ttf-opensans",
             "bluez", "bluez-utils", "cups", "fwupd",
