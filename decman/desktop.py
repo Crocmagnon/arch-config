@@ -39,6 +39,7 @@ class Desktop(Module):
             # la position automatique échoue (« The name is not activatable »). Sans agent GeoClue,
             # comme sous Plasma, toute appli obtient la position.
             "geoclue",
+            "earlyoom",
         }
 
     @aur.packages
@@ -59,6 +60,7 @@ class Desktop(Module):
             "docker.socket", "tailscaled.service", "ufw.service", "libvirtd.socket",
             # Métadonnées seulement : les firmwares s'installent à la main (fwupdmgr update).
             "fwupd-refresh.timer", "flatpak-update.timer",
+            "earlyoom.service",
         }
 
     def files(self) -> dict[str, File]:
@@ -89,6 +91,15 @@ class Desktop(Module):
             # Docker accepte un port publié avant les chaînes ufw : un -p 8080:80 serait ouvert au
             # LAN. Les ports publiés n'écoutent que sur localhost, sauf -p 0.0.0.0:8080:80 explicite.
             "/etc/docker/daemon.json": File(content='{"ip": "127.0.0.1"}\n'),
+            # Le noyau ne tue qu'après des minutes de thrashing (souris et clavier figés), et
+            # systemd-oomd tuerait tout le cgroup kitty, sessions Claude comprises : earlyoom tue
+            # un seul processus, de préférence un node ou un navigateur headless. Claude Code
+            # s'appelle par sa version (2.1.336) ; [.] car systemd retire les \ de la variable.
+            "/etc/default/earlyoom": File(
+                content="EARLYOOM_ARGS=\"-r 3600 -m 5 -s 10"
+                " --prefer '(^|/)(node|node-MainThread|chromium|chrome|headless_shell)$'"
+                " --avoid '(^|/)(init|systemd|sshd|kwin_wayland|plasmashell|Xwayland|kitty|claude|[0-9]+[.][0-9]+[.][0-9]+)$'\"\n"
+            ),
             "/etc/systemd/system/flatpak-update.service": File(
                 source_file="./files/desktop/flatpak-update.service"
             ),
