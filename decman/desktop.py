@@ -100,6 +100,18 @@ class Desktop(Module):
                 " --prefer '(^|/)(node|node-MainThread|chromium|chrome|headless_shell)$'"
                 " --avoid '(^|/)(init|systemd|sshd|kwin_wayland|plasmashell|Xwayland|kitty|claude|[0-9]+[.][0-9]+[.][0-9]+)$'\"\n"
             ),
+            # Compteurs d'I/O par unité utilisateur : le journal note « IO written » à l'arrêt de
+            # chacune. Sans eux, ce qu'écrit un processus mort finit dans le compteur de
+            # systemd --user, lisible seulement en root et sans nom (~6 To fin 11/2026, dont
+            # Baloo pour moitié environ, par déduction).
+            # Compteurs seulement, aucune limite. Pris en compte au prochain démarrage de
+            # user@<uid>.service (déconnexion complète ou redémarrage).
+            "/etc/systemd/system/user@.service.d/io-accounting.conf": File(
+                content="[Service]\nDelegate=cpu memory pids io\n"
+            ),
+            "/etc/systemd/user.conf.d/io-accounting.conf": File(
+                content="[Manager]\nDefaultIOAccounting=yes\n"
+            ),
             "/etc/systemd/system/flatpak-update.service": File(
                 source_file="./files/desktop/flatpak-update.service"
             ),
