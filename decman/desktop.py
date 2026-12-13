@@ -30,6 +30,10 @@ class Desktop(Module):
             "headsetcontrol",  # casque Logitech PRO X 2 : `headsetcontrol -i 0` coupe sa mise en veille
             "ttf-dejavu", "ttf-liberation", "noto-fonts", "noto-fonts-emoji",
             "ttf-jetbrains-mono-nerd", "ttf-fira-sans", "ttf-montserrat", "ttf-opensans",
+            # CV en LaTeX (xelatex via latexmk) : babel français, Fira Code par nom de fichier, et
+            # fontsrecommended pour pzdr, que hyperref charge toujours sous XeTeX.
+            "texlive-xetex", "texlive-latexextra", "texlive-langfrench", "texlive-binextra",
+            "texlive-fontsrecommended", "ttf-fira-code",
             "bluez", "bluez-utils", "cups", "fwupd",
             "docker", "docker-buildx", "tailscale", "ufw", "flatpak",
             "usbmuxd", "libimobiledevice", "ifuse",  # iPhone
